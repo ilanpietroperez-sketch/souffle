@@ -130,7 +130,8 @@ export class Scene3D{
   const s=this.s=new T.Scene();s.add(new T.HemisphereLight('#fff6ea','#6f9a98',1.75));const l=this.l=new T.DirectionalLight('#fff1dc',2.6);l.position.set(1.4,5,2.4);l.castShadow=true;l.shadow.mapSize.set(1024,1024);Object.assign(l.shadow.camera,{left:-1.6,right:1.6,top:2.2,bottom:-1.2,near:.5,far:9});l.shadow.bias=-.0006;l.shadow.radius=5;l.shadow.intensity=.62;l.shadow.normalBias=.02;s.add(l,l.target);const b=new T.DirectionalLight('#9fe3ff',1.1);b.position.set(-2.5,2.2,-3);s.add(b);
   const f=this.sol=new T.Mesh(new T.CircleGeometry(3,48),new T.ShadowMaterial({opacity:.32}));f.rotation.x=-Math.PI/2;f.receiveShadow=true;s.add(f);
   this.cam=new T.PerspectiveCamera(26,1,.1,30);this.props=new T.Group();this.fl=new T.Group();s.add(this.props,this.fl);this.cache={}}
- async charge(base=''){const L=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder),[g,a]=await Promise.all([L.loadAsync(base+'modeles/guide.glb'),L.loadAsync(base+'modeles/souffle.glb')]);
+ async charge(base=''){const L=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder),va=async n=>{try{return await L.loadAsync(base+n+'.glb')}catch(e){const r=await fetch(base+n+'.json');if(!r.ok)throw e;return L.parseAsync(Uint8Array.from(atob((await r.json()).b64),c=>c.charCodeAt(0)).buffer,'')}}, // .json : même modèle, pour les hébergeurs qui refusent le .glb
+  [g,a]=await Promise.all([va('modeles/guide'),va('modeles/souffle')]);
   this.c=new Corps(g.scene);this.s.add(g.scene);this.an=anatomie(a.scene);this.an.visible=false;this.s.add(this.an);return this}
  etat(spec){const k=spec;if(!this.ec)this.ec=new WeakMap();let e=this.ec.get(k);if(!e)this.ec.set(k,e=this.c.etat(k));return e}
  // décor d'un exercice
