@@ -2,303 +2,72 @@
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Routines souffle et énergie</title>
-<meta name="claude:search" content="Page guidée de respiration et de mouvement, avec minuteur, disque qui gonfle et se dégonfle au rythme du souffle et personnage animé. On choisit une séance (réveil du corps mobilité et qi gong, souffle du matin, relâchement du soir, sang-froid en une minute), on lance, on suit. Chaque mouvement a son schéma avec flèches. Affiche turquoise, rouge et jaune. Aussi : breathwork timer, baduanjin, routine matinale, cohérence cardiaque.">
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#0a7774">
-<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Souffle">
+<meta name="claude:search" content="Application guidée de respiration, qi gong, mobilité et étirements. Un personnage 3D montre chaque geste, une bille suit une vague pour donner le rythme du souffle, une voix française annonce les exercices et des sons doux donnent le tempo. Niveaux normal et avancé, vue en coupe du diaphragme, fond bleu pétrole et disques colorés. Aussi : breathwork, baduanjin, stretching, automassage, routine matinale.">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#0b2b30">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Souffle">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
-<style>@font-face{font-family:Lexend;font-weight:100 900;font-display:swap;src:url(lexend.woff2) format("woff2")}
-html{background:#0a7774}body{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}button{touch-action:manipulation}
-#top{padding-top:calc(16px + env(safe-area-inset-top,0px))!important}#know{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
-#inst{background:#ffd84d;color:#10292b;padding:12px 14px;border-radius:14px;margin-bottom:14px;font-size:15px}</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#07191d);--ink:light-dark(#10292b,#e8f3f1);--soft:light-dark(#4a6163,#a3bcbb);--line:light-dark(#cfdcdb,#24434a);--day:#0a7774;--disc:#2c9f96;--sun:#ffd84d;--red:light-dark(#c92f1b,#ff8370)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-[data-m=nuit]{--day:#0b2d3a;--disc:#1d5564}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{line-height:1.1;margin:0;font-weight:700;text-wrap:balance}h2{font-size:clamp(28px,4.4vw,42px)}h3{font-size:22px}p{margin:0}
-.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
-button{font:500 16px Lexend,system-ui,sans-serif;min-height:44px;border-radius:999px;border:0;cursor:pointer;padding:8px 20px}
-:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-svg{display:block;width:100%;height:auto}a{color:inherit}
+@font-face{font-family:Lexend;font-weight:100 900;font-display:swap;src:url(lexend.woff2) format("woff2")}
+:root{color-scheme:dark;--nuit:#0b2b30;--plan:#133b41;--trait:#ffffff1f;--txt:#f0f8f5;--doux:#a9c8c4;--or:#ffd15c;--c1:#a5e3d0;--c2:#2fa391;--hs:env(safe-area-inset-top,0px);--bs:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;min-width:0}html{background:var(--nuit);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--nuit);color:var(--txt);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p,dl,dd,ol{margin:0;padding:0}h1,h2,h3{line-height:1.12;font-weight:600;text-wrap:balance}h1{font-size:clamp(30px,5vw,46px)}h2{font-size:22px}h3{font-size:17px}
+.d,small{color:var(--doux);font-size:14px;line-height:1.45}a{color:inherit}canvas{display:block}
+button,.btn{font:500 16px/1.2 Lexend,system-ui,sans-serif;color:inherit;border:0;border-radius:999px;min-height:46px;padding:10px 20px;cursor:pointer;background:#ffffff1f;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;touch-action:manipulation}
+button svg,.rond svg,.sv svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.go{background:var(--or);color:#1c2a2b;font-weight:600}button:disabled{opacity:.35}:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.rond{width:46px;height:46px;border-radius:50%;background:#0b2b3066;color:#fff;display:grid;place-items:center}
+input[type=checkbox]{appearance:none;width:28px;height:28px;border-radius:9px;border:2px solid #ffffff66;margin:0;cursor:pointer;flex:none;display:grid;place-items:center}input[type=checkbox]:checked{background:var(--or);border-color:var(--or)}input[type=checkbox]:checked::after{content:"";width:7px;height:13px;border:solid #1c2a2b;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.seg{display:inline-flex;background:#0000003d;border-radius:999px;padding:4px;max-width:100%}.seg button{background:none;min-height:42px;padding:8px 20px}.seg [aria-pressed=true]{background:#fff;color:#12343a}
+#att{position:fixed;inset:auto 0 calc(18px + var(--bs));margin:auto;width:max-content;max-width:90vw;background:#fff;color:#12343a;padding:10px 18px;border-radius:999px;font-size:14px;z-index:9}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
-
 <style>
-#top{background:var(--day);color:#fff;padding-block:20px 28px;transition:background .6s}
-#top h1{font-size:clamp(20px,2.6vw,26px);margin-bottom:12px}
-#tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-#tabs button{background:#ffffff1f;color:#fff;border-radius:14px;text-align:left;padding:9px 14px;line-height:1.25}
-#tabs button[aria-pressed=true]{background:#fff;color:#10292b}#tabs small{display:block;font-size:13px;font-weight:400}
-#play{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(12px,3vw,48px);align-items:center;margin-top:8px}
-#stage{max-width:540px;width:100%;margin:auto}
-#sname{font-size:clamp(26px,3.6vw,40px)}#rep{margin-top:6px;min-height:25px}
-#word{font-weight:700;font-size:clamp(30px,4.6vw,52px);line-height:1.05;color:var(--sun);margin-top:18px;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;min-height:1.1em}
-#sec{font-variant-numeric:tabular-nums;color:#fff}
-#say{margin-top:8px;min-height:3.1em;max-width:36em}
-#ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}#ctl button{background:#ffffff24;color:#fff}#ctl #go{background:#fff;color:#10292b;font-weight:700;padding-inline:28px}
-#seg{display:flex;gap:3px;margin-top:14px}#seg button{flex:1 1 0;padding:0;border-radius:6px;background:none;height:44px}
-#seg i{display:block;height:9px;border-radius:5px;background:#ffffff3d;overflow:hidden}#seg b{display:block;height:100%;width:0;background:var(--sun)}
-#left{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-top:-8px}
-@media(max-width:640px){#tabs{grid-template-columns:repeat(2,minmax(0,1fr))}#play{grid-template-columns:minmax(0,1fr);gap:0}#stage{max-width:270px;margin:-12px auto -14px}#word{margin-top:8px}#say{min-height:4.6em}}
+.acc{max-width:1120px;margin:auto;padding:calc(22px + var(--hs)) max(18px,3vw) calc(40px + var(--bs))}.acc header p{color:var(--doux);margin:4px 0 18px}
+.acc .inst{background:var(--or);color:#1c2a2b;padding:12px 16px;border-radius:16px;margin:0 0 18px;font-size:15px}.hero{border-radius:28px;background:radial-gradient(circle at 78% 42%,var(--c1) 0 38%,#0000 38.3%),var(--c2);color:#102a2d;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;position:relative;min-height:330px}
+.hero .ph{position:absolute;right:0;top:0;width:58%;height:100%}.hero>div{grid-column:1;padding:26px 0 24px 24px;display:flex;flex-direction:column;gap:10px;position:relative;align-items:flex-start;color:#fff}.hero h2{font-size:clamp(26px,4vw,40px)}.hero p{font-size:15px;line-height:1.45;max-width:30ch}.bt{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;padding-top:14px}.hero .btn{background:#0b2b3080}
+.grille{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:12px}.tuile{border-radius:22px;background:radial-gradient(circle at 50% 44%,var(--c1) 0 41%,#0000 41.4%),var(--c2);text-decoration:none;padding:0 14px 14px;display:flex;flex-direction:column;color:#fff;line-height:1.2}.tuile .ph{height:176px;width:100%;margin-bottom:8px}.tuile b{font-weight:600;font-size:17px}.tuile span{font-size:14px;margin-top:3px}
+.reg{margin-top:42px;padding-top:26px;border-top:1px solid var(--trait)}.reg h2{font-size:26px;margin-bottom:16px}.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 48px}.duo h3{margin-bottom:5px}.duo .seg{margin-top:12px}.duo.t p{color:var(--doux);font-size:15px}
+.inter{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:10px 0;cursor:pointer}.inter+.inter{border-top:1px solid var(--trait)}.inter b{font-weight:500}.inter small{display:block}
+@media(max-width:900px){.grille{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.grille{grid-template-columns:repeat(2,minmax(0,1fr))}.tuile:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto auto 1fr;background:radial-gradient(circle at 24% 50%,var(--c1) 0 28%,#0000 28.4%),var(--c2);padding:0 14px 0 0;column-gap:8px}.tuile:last-child .ph{grid-row:1/5;height:130px;margin:0}.tuile:last-child b{grid-row:2;grid-column:2}.tuile:last-child span{grid-row:3;grid-column:2}
+ .hero{min-height:0;background:radial-gradient(circle at 50% 150px,var(--c1) 0 128px,#0000 129px),var(--c2);grid-template-columns:1fr}.hero .ph{position:static;width:100%;height:300px}.hero>div{padding:0 20px 20px}.duo{grid-template-columns:minmax(0,1fr)}}
+.sea>header{background:radial-gradient(circle at 74% 56%,var(--c1) 0 min(150px,23vw),#0000 calc(min(150px,23vw) + 1px)),var(--c2);position:relative;padding:calc(14px + var(--hs)) max(18px,4vw) 24px;min-height:286px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;color:#fff;overflow:hidden}.sea>header .ph{grid-area:1/2/3/3;width:100%;height:100%;min-height:230px}.sea>header>div{align-self:end;grid-column:1}.sea>header p{font-size:15px;line-height:1.45;margin-top:8px}.sea .rond,.fic .rond{position:relative;z-index:2}
+.corps{max-width:860px;margin:auto;padding:22px max(18px,3vw) 130px}.barre .d{margin-top:8px}
+.puces{display:flex;gap:8px;overflow-x:auto;margin:18px calc(-1*max(18px,3vw)) 0;padding:3px max(18px,3vw);scrollbar-width:none}.puces button{flex:none;flex-direction:column;gap:1px;border-radius:16px;padding:8px 16px;align-items:flex-start}.puces small{font-weight:400}.puces [aria-pressed=true]{background:#fff;color:#12343a}.puces [aria-pressed=true] small{color:#41666a}
+.liste{list-style:none;margin-top:16px}.liste li{display:flex;align-items:center;border-top:1px solid var(--trait)}.liste a{flex:1;display:flex;gap:14px;align-items:center;text-decoration:none;padding:9px 0}.liste .ph{width:86px;height:86px;border-radius:18px;background:radial-gradient(circle,var(--c2) 0 100%);flex:none}.liste b{display:block;font-weight:500;font-size:17px;line-height:1.25}.liste label{padding:16px 0 16px 14px}.liste .off a{opacity:.5}
+.pied{position:fixed;inset:auto 0 0;padding:14px 18px calc(14px + var(--bs));background:linear-gradient(#0b2b3000,#0b2b30 38%);display:flex;justify-content:center;z-index:3;pointer-events:none}.pied .go{min-height:54px;font-size:17px;padding-inline:30px;pointer-events:auto}
+.fic>header{position:relative;background:var(--c2);height:min(56vh,480px);overflow:hidden}.fic .rond{position:absolute;left:16px;top:calc(14px + var(--hs))}
+.scene{position:absolute;inset:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;container-type:size;overflow:hidden;touch-action:pan-y;cursor:grab}.scene>*{grid-area:1/1}.gl,.lab{width:100%!important;height:100%!important;position:relative}.lab{pointer-events:none}.lune{width:min(80cqw,84cqh);aspect-ratio:1;transition:opacity .6s;border-radius:50%;background:var(--c1);transform:scale(calc(.86 + .16*var(--air,0)));order:-1}.gl{z-index:1}.lab{z-index:2}.aide{z-index:2;align-self:start;justify-self:end;margin:calc(20px + var(--hs)) 14px 0 0;font-size:13px;color:#fff;background:#0b2b3080;padding:4px 12px;border-radius:99px;pointer-events:none}
+.fic .corps>h2{margin:34px 0 12px}.fic h1{font-size:32px}.fic .seg{margin-top:16px}.plus{margin-top:12px;color:var(--doux);font-size:15px}.plus b{color:var(--or);font-weight:500}.but{font-size:18px;line-height:1.5;margin-top:18px}.alerte{background:#ffb39c;color:#3a120a;padding:13px 16px;border-radius:16px;margin-top:16px;font-size:15px}
+.leg{display:flex;gap:9px;align-items:center;font-size:14px;color:var(--doux);margin-top:12px}.leg i{width:15px;height:15px;border-radius:50%;background:#d81c28}
+.etapes{list-style:none;counter-reset:e;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,235px),1fr));gap:18px 14px}.etapes li{counter-increment:e}.etapes .ph{width:100%;aspect-ratio:1/1.02;border-radius:20px;background:radial-gradient(circle at 50% 50%,var(--c1) 0 40%,#0000 40.4%),var(--c2);margin-bottom:9px}.scene.cp .lune{opacity:.3!important}.etapes .cp .ph{background:var(--c2)}.etapes b{font-weight:600}.etapes b::before{content:counter(e)". "}.etapes p{font-size:15px;line-height:1.45;color:#d5e6e3}
+.tempo{display:flex;height:84px;gap:3px;margin-bottom:8px}.tempo div{position:relative;display:flex;align-items:flex-end;justify-content:center}.tempo i{position:absolute;inset:0 0 24px;background:var(--c1);opacity:.85}.mo i{clip-path:polygon(0 100%,0 90%,100% 0,100% 100%)}.de i{clip-path:polygon(0 0,100% 90%,100% 100%,0 100%)}.ba i{clip-path:polygon(0 90%,100% 90%,100% 100%,0 100%)}.tempo span{font-size:13px;white-space:nowrap}
+.det,.err{display:grid;gap:14px}.det dt,.err dt{font-weight:600}.det dd,.err dd{color:#d5e6e3;font-size:15.5px}.err dt{color:#ffb39c}.sv{display:flex;justify-content:space-between;gap:12px;margin-top:40px;padding-top:18px;border-top:1px solid var(--trait)}.sv a{display:flex;gap:8px;align-items:center;text-decoration:none;min-height:46px;color:var(--doux);font-size:15px}
+@media(max-width:560px){.sea>header h1{font-size:28px}.etapes{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.etapes .cp{grid-column:1/-1}.etapes .cp .ph{aspect-ratio:1/.8}.etapes p{font-size:14px}}
 </style>
-<header id="top" class="band" data-m="jour"><div class="in">
-<p id="inst" hidden>Pour installer l'appli : touche Partager dans Safari, puis « Sur l'écran d'accueil ».</p>
-<h1>Routines souffle et énergie</h1>
-<div id="tabs" role="group" aria-label="Choisir la séance"></div>
-<div id="play">
-<svg id="stage" viewBox="0 0 300 284" role="img" aria-label="Personnage qui montre le mouvement en cours, devant un disque qui gonfle à l'inspiration"></svg>
-<div>
-<h2 id="sname" aria-live="polite"></h2><p id="rep"></p>
-<div id="word"><span id="lab"></span><span id="sec"></span></div><p id="say"></p>
-<div id="ctl"><button id="go">Démarrer</button><button id="prev">Précédent</button><button id="next">Suivant</button><button id="snd" aria-pressed="true">Son activé</button></div>
-<div id="seg" role="group" aria-label="Aller à une étape"></div>
-<p id="left"><span id="pos"></span><span id="rem"></span></p>
-</div></div></div></header>
-
+<main id="v"></main>
 <style>
-#moves .in>p{max-width:62ch;margin-top:10px;color:var(--soft)}
-.mv{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);padding-block:28px;border-top:1px solid var(--line)}
-#list{margin-top:26px}.pans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start}
-.pans figure{margin:0}.pans svg{background:var(--day);border-radius:10px}.pans figcaption{font-size:14px;line-height:1.4;margin-top:8px}
-.pans figcaption b{display:block;font-size:16px}
-.mv .dose{color:var(--soft);margin:4px 0 12px}.mv dl{margin:0;display:grid;gap:10px}.mv dt{font-weight:700;font-size:15px}.mv dd{margin:0}
-.mv .warn{background:var(--red);color:light-dark(#fff,#1c0a06);padding:12px 14px;border-radius:10px;margin-bottom:12px}
-.act{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:16px}.act button{background:var(--ink);color:var(--bg)}
-.act label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}.act input{width:22px;height:22px;accent-color:#0a7774;margin:0}
-.off .pans svg{opacity:.6}
-@media(max-width:760px){.mv{grid-template-columns:minmax(0,1fr)}}
+#jeu{position:fixed;inset:0;z-index:5;background:radial-gradient(120% 70% at 50% 28%,color-mix(in srgb,var(--c2) 46%,var(--nuit)),var(--nuit) 78%);display:grid;grid-template-rows:auto minmax(0,1fr) auto auto auto;padding:calc(10px + var(--hs)) 0 calc(12px + var(--bs));user-select:none;-webkit-user-select:none}#jeu[hidden]{display:none}.plein{overflow:hidden}
+#jh{display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:10px;padding:0 14px}#jh p{text-align:center;font-weight:500;line-height:1.25}#jh small{display:block}#json{font-size:13px;min-height:44px;padding:8px 13px}#jx{padding:0;width:46px}
+#jseg{grid-column:1/-1;display:flex;gap:4px}#jseg i{height:5px;border-radius:3px;background:#ffffff2e;overflow:hidden}#jseg b{display:block;height:100%;width:0;background:var(--or)}
+#jscene{position:relative;inset:auto}#jscene canvas{-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}#jscene .lune{opacity:.92;background:radial-gradient(circle at 50% 35%,var(--c1),var(--c2))}
+#jbas{text-align:center;padding:0 20px;min-height:118px}#jmot{font-size:clamp(30px,8vw,44px);font-weight:600;line-height:1.1;color:var(--or)}#jtxt{font-size:17px;line-height:1.4;margin:6px auto 0;max-width:34em;min-height:2.8em}#jrep{display:flex;gap:7px;justify-content:center;min-height:9px;margin-top:8px}#jrep i{width:9px;height:9px;border-radius:50%;background:#ffffff33}#jrep .f{background:#fff}#jrep .c{background:var(--or)}
+#jvague{width:100%;height:clamp(104px,17vh,150px)}#jprep{display:none;padding:0 24px;height:clamp(104px,17vh,150px);align-content:center;justify-items:center;gap:14px}#jeu[data-m=prep] #jprep{display:grid}#jeu[data-m=prep] #jvague,#jeu[data-m=fin] #jvague{display:none}#jeu[data-m=fin] #jbas{padding-bottom:40px}
+#jprep i{width:min(300px,72vw);height:8px;border-radius:9px;background:#ffffff26;overflow:hidden}#jprep i::before{content:"";display:block;height:100%;background:var(--or);width:calc(var(--pr,0)*100%)}
+#jctl{display:flex;justify-content:center;align-items:center;gap:26px;padding-top:6px}#jctl button{padding:0;width:54px;height:54px}#jctl #jpp{width:72px;height:72px;background:#fff;color:#12343a}#jctl #jpp svg{width:32px;height:32px}
+@media(min-width:900px) and (min-height:560px){#jeu{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto auto minmax(0,.7fr)}#jh{grid-column:1/-1}#jscene{grid-row:2/-1}#jbas{grid-column:2;grid-row:3}#jvague,#jprep{grid-column:2;grid-row:4}#jctl{grid-column:2;grid-row:5}}
+@media(max-height:640px){#jbas{min-height:96px}#jtxt{font-size:15px}#jctl #jpp{width:60px;height:60px}}
 </style>
-<main><section id="moves" class="band"><div class="in">
-<h2 id="mt"></h2><p id="md"></p><div id="list"></div>
-</div></section>
-
-<style>
-#plan{background:#0a7774;color:#fff}#plan ul{list-style:none;padding:0;margin:22px 0 0}
-#plan li{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) auto;gap:6px 24px;align-items:center;padding-block:14px;border-top:1px solid #ffffff4d}
-#plan li b{font-size:19px;line-height:1.2}#plan button{background:#fff;color:#10292b}
-#wk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:26px;padding-top:22px;border-top:1px solid #ffffff4d}#wk h3{color:var(--sun);margin-bottom:6px}
-@media(max-width:640px){#plan li,#wk{grid-template-columns:minmax(0,1fr)}#plan button{justify-self:start}}
-</style>
-<section id="plan" class="band"><div class="in">
-<h2>Quand faire quoi</h2>
-<ul>
-<li><b>Matin, tous les jours</b><span>Réveil du corps, seul. Il suffit pour mettre la machine en route.</span><button data-p="reveil">Ouvrir</button></li>
-<li><b>Matin, si tu as le temps</b><span>Après le réveil, enchaîne diaphragme et circulation. Tu es déjà chaud : pas besoin de refaire mollets, bras et rebonds.</span><button data-p="souffle:dia,orbit">Ouvrir</button></li>
-<li><b>Avant un appel tendu</b><span>Cinq soupirs cycliques, assis ou debout.</span><button data-p="calme">Ouvrir</button></li>
-<li><b>Soir, version longue</b><span>Après la salle ou juste avant de dormir, pas le ventre plein.</span><button data-p="soir">Ouvrir</button></li>
-<li><b>Soir, version pressée</b><span>Seulement le soupir cyclique, 5 min.</span><button data-p="soir:sigh">Ouvrir</button></li>
-</ul>
-<div id="wk"><div><h3>Semaines 1 et 2</h3><p>Réveil du corps le matin, soupir cyclique le soir. Laisse le souffle énergisant décoché.</p></div>
-<div><h3>Semaines 3 et 4</h3><p>Ajoute le souffle du matin, souffle énergisant compris si tu le supportes bien, et la version longue le soir.</p></div></div>
-</div></section>
-
-<style>#know .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(24px,5vw,72px);margin-top:22px}#know h3{margin-bottom:6px}#know small{display:block;margin-top:24px;font-size:14px;color:var(--soft)}@media(max-width:640px){#know .g{grid-template-columns:minmax(0,1fr)}}</style>
-<section id="know" class="band"><div class="in">
-<h2>Prudence et effets attendus</h2>
-<div class="g">
-<div><h3>Arrête si ça ne va pas</h3><p>Douleur, vertige ou malaise : stop, assieds-toi, respire normalement. Aucun de ces exercices ne doit faire mal.</p></div>
-<div><h3>Dos, genoux, tension</h3><p>En cas de problème de dos, d'hypertension ou de glaucome, demande l'avis d'un médecin avant l'enroulé vers l'avant, ou saute-le. Genoux sensibles : reste haut dans la posture du cavalier.</p></div>
-<div><h3>Le qi gong</h3><p>Quatre mouvements viennent du <span lang="zh-Latn">Baduanjin</span>, la gymnastique chinoise des « huit pièces de brocart ». <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5359459">Une synthèse de 19 essais</a> trouve des gains de sommeil, d'équilibre, de force de préhension et de souplesse du tronc, pour la forme complète pratiquée régulièrement.</p></div>
-<div><h3>L'énergie qui circule</h3><p>Le qi est une notion traditionnelle, pas une grandeur mesurée. Chaleur, picotements et sensation de légèreté viennent du mouvement, du souffle et de l'attention.</p></div>
-<div><h3>Le soupir cyclique</h3><p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947">Dans un essai d'un mois</a>, 5 minutes par jour ont renforcé les émotions positives plus que la méditation. Une étude plus petite ne l'a pas confirmé. Le gain augmentait avec le nombre de jours pratiqués.</p></div>
-<div><h3>La lymphe</h3><p>Ce sont surtout les muscles qui la font avancer : mollets, rebonds, bras. Une personne en bonne santé n'a pas besoin d'une « détox ».</p></div>
-</div>
-<small>Pour suivre les repères sonores les yeux fermés, sors l'iPhone du mode silencieux et allonge le délai de verrouillage de l'écran. Si l'écran s'éteint, la séance se met en attente.</small>
-</div></section></main>
-
-<script>
-{
-const $=i=>document.getElementById(i),R=v=>+v.toFixed(1),add=(a,b,k=1)=>[a[0]+b[0]*k,a[1]+b[1]*k];
-const lerp=(a,b,t)=>Array.isArray(a)?a.map((v,i)=>lerp(v,b[i],t)):a+(b-a)*t;
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const C={skin:'#e3aa86',skin2:'#c08763',top:'#ffffff',red:'#e03c26',red2:'#a82817',dark:'#14282b',sun:'#ffd84d'};
-
-/* ---------- squelette ---------- */
-function ik(A,T,l1,l2,pref){let dx=T[0]-A[0],dy=T[1]-A[1],d=Math.hypot(dx,dy)||.01;dx/=d;dy/=d;const m=Math.min(d,l1+l2-.1);
- const a=(l1*l1-l2*l2+m*m)/(2*m),h=Math.sqrt(Math.max(0,l1*l1-a*a)),M=[A[0]+dx*a,A[1]+dy*a],k=(-dy*pref[0]+dx*pref[1])>=0?1:-1;
- return [[M[0]-dy*h*k,M[1]+dx*h*k],[A[0]+dx*m,A[1]+dy*m]]}
-function mk(o){const s=o.v==='s',mir=p=>[300-p[0],p[1]],neg=p=>[-p[0],p[1]];
- const d=Object.assign(s?{h:[145,166],n:[147,94],sh:3,hp:0,hd:[3,-23],fc:1,RH:[153,165],LH:[147,165],RF:[146,256],LF:[140,256],RT:[15,5],LT:[15,5],hr:[0,0],hl:[0,0],er:[-1,.4],kr:[1,0]}
-  :{h:[150,166],n:[150,94],sh:21,hp:9,hd:[0,-23],fc:0,RH:[179,164],RF:[164,256],RT:[5,6],hr:[0,0],er:[1,.3],kr:[1,0]},{c:[0,0],zL:1,zR:1},o);
- if(!s){d.LH??=mir(d.RH);d.LF??=mir(d.RF);d.LT??=neg(d.RT);d.hl??=neg(d.hr)}
- const el=d.el||(s?d.er:neg(d.er)),kl=s?d.kr:neg(d.kr);let u=[d.n[0]-d.h[0],d.n[1]-d.h[1]];const L=Math.hypot(...u);u=[u[0]/L,u[1]/L];const r=[-u[1],u[0]];
- const nb=add(d.n,u,-6),SR=add(nb,r,d.sh),SL=add(nb,r,-d.sh),JR=add(d.h,r,d.hp),JL=add(d.h,r,-d.hp);
- let [ER,RH]=ik(SR,d.RH,36,36,d.er),[EL,LH]=ik(SL,d.LH,36,36,el);if(d.RE)ER=d.RE;if(d.LE||d.RE&&s)EL=d.LE||d.RE;
- const [KR,RF]=ik(JR,d.RF,46,44,d.kr),[KL,LF]=ik(JL,d.LF,46,44,kl);
- return {h:d.h,n:d.n,c:d.c,hd:d.hd,fc:d.fc,SR,SL,JR,JL,ER,EL,RH,LH,KR,KL,RF,LF,RT:d.RT,LT:d.LT,hr:d.hr,hl:d.hl,zL:d.zL,zR:d.zR,side:s?1:0}}
-const mix=(a,b,t)=>{const o={};for(const k in a)o[k]=lerp(a[k],b[k],t);return o};
-const cr=(a,b,c,d,t)=>Array.isArray(b)?b.map((_,i)=>cr(a[i],b[i],c[i],d[i],t)):b+t*((c-a)/2+t*(a-2.5*b+2*c-d/2+t*((d-a)/2+1.5*(b-c))));
-function spl(ks,q){const n=ks.length-1,j=Math.min(n-1,Math.floor(q*n)),t=q*n-j,g=i=>K[ks[Math.max(0,Math.min(n,i))]],a=g(j-1),b=g(j),c=g(j+1),d=g(j+2),o={};for(const k in b)o[k]=n>1?cr(a[k],b[k],c[k],d[k],t):lerp(b[k],c[k],t);return o}
-const P=a=>a.map(R).join(','),ln=(pts,w,c)=>`<path d="M${pts.map(P).join('L')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
-function draw(p){const s=p.side>.5;
- const arm=(S,E,H,v,c)=>{let f=[H[0]-E[0],H[1]-E[1]];const l=Math.hypot(...f)||1,q=1-Math.min(1,Math.hypot(...v));f=[f[0]/l*q+v[0],f[1]/l*q+v[1]];const m=Math.hypot(...f)||1;return ln([S,E,H],10.5,c)+ln([H,add(H,f,8/m)],9,c)};
- const leg=(J,K,F,T,c)=>ln([F,add(F,T)],10,C.dark)+ln([J,K,F],16,c);
- const aL=arm(p.SL,p.EL,p.LH,p.hl,s?C.skin2:C.skin),aR=arm(p.SR,p.ER,p.RH,p.hr,C.skin);
- const mid=add([(p.h[0]+p.n[0])/2,(p.h[1]+p.n[1])/2],p.c,2);
- const torso=ln([p.JL,p.JR],19,C.red)+(s?`<path d="M${P(p.n)}Q${P(mid)} ${P(p.h)}" fill="none" stroke="${C.top}" stroke-width="23" stroke-linecap="round"/>`:`<path d="M${P(p.SL)}L${P(p.SR)}L${P(add(p.JR,[0,-10]))}L${P(add(p.JL,[0,-10]))}Z" fill="${C.top}" stroke="${C.top}" stroke-width="13" stroke-linejoin="round"/>`)+ln([p.JL,p.JR],s?0:17,C.red);
- const H=add(p.n,p.hd),an=Math.atan2(p.hd[0],-p.hd[1])*57.3-(s?7:0),f=p.fc,e=4-2*Math.abs(f);
- const head=ln([p.n,H],10,C.skin2)+`<g transform="translate(${P(H)}) rotate(${R(an)})"><ellipse cx="${R(-f*3)}" cy="-3" rx="14" ry="15" fill="${C.dark}"/><circle cx="${R(f*12)}" cy="3" r="${R(3*Math.abs(f))}" fill="${C.skin}"/><ellipse cx="${R(f*2.5)}" cy="2.5" rx="11.5" ry="12.5" fill="${C.skin}"/><circle cx="${R(f*7-e)}" cy="1" r="1.5" fill="${C.dark}"/><circle cx="${R(f*7+e)}" cy="1" r="1.5" fill="${C.dark}"/></g>`;
- if(s)return aL+leg(p.JL,p.KL,p.LF,p.LT,C.red2)+leg(p.JR,p.KR,p.RF,p.RT,C.red)+torso+head+aR;
- return (p.zL<0?aL:'')+(p.zR<0?aR:'')+leg(p.JL,p.KL,p.LF,p.LT,C.red)+leg(p.JR,p.KR,p.RF,p.RT,C.red)+torso+head+(p.zL<0?'':aL)+(p.zR<0?'':aR)}
-const arrow=(pts,w=4,col=C.sun)=>{const b=pts.at(-1),a=pts.at(-3)||pts[0],g=Math.atan2(b[1]-a[1],b[0]-a[0]),q=k=>add(b,[Math.cos(g+k),Math.sin(g+k)],w*3.2);return ln(pts,w,col)+ln([q(2.5),b,q(-2.5)],w,col)};
-
-/* ---------- poses ---------- */
-const cav={h:[150,188],n:[150,116],RF:[192,256],RT:[8,5]},cs={v:'s',h:[126,188],n:[129,116],RF:[140,256],LF:[134,256]},sit={v:'s',h:[128,212],n:[131,140],RF:[174,256],LF:[168,256],RH:[166,204],LH:[162,204]};
-const lie={v:'s',h:[164,250],n:[92,248],hd:[-24,-3],RF:[216,255],LF:[210,255],RT:[14,4],LT:[14,4],kr:[0,-1],RE:[106,257]};
-const wall={v:'s',h:[208,248],n:[136,250],hd:[-24,-2],RF:[222,162],LF:[219,162],RT:[-4,-14],LT:[-4,-14],kr:[1,0],RE:[166,258],RH:[196,258],LH:[196,258]};
-const po={std:{},sa:{RH:[177,169]},sb:{h:[150,171],n:[150,99],RH:[183,172]},
- st:{v:'s'},half:{v:'s',h:[138,167],n:[182,122],c:[4,-9],hd:[19,10],RH:[190,186],LH:[184,186]},fold:{v:'s',h:[133,170],n:[176,196],c:[11,-15],hd:[15,20],RH:[178,246],LH:[172,246]},
- belly:{RH:[157,160],hr:[-.9,0]},chest:{RH:[158,122],hr:[-.9,-.2]},sky:{RH:[161,34],hr:[-1,0],hd:[0,-22]},tee:{RH:[240,100]},
- x:{...cav,RH:[140,134],LH:[160,134]},bl:{...cav,LH:[57.5,121],RH:[164,143],fc:-1},br:{...cav,RH:[242.5,121],LH:[136,143],fc:1},
- tl:{sh:15,fc:-1,RH:[128,152],LH:[170,160],zL:-1,er:[1,.6]},tr:{sh:15,fc:1,LH:[172,152],RH:[130,160],zR:-1,er:[1,.6]},tc:{RH:[234,136]},
- w:{...cs,RH:[134,172],LH:[128,172]},pr:{...cs,RH:[203,122],LH:[128,172]},pl:{...cs,LH:[203,122],RH:[134,172]},
- up:{v:'s',h:[149,152],n:[151,80],RF:[149,242],LF:[143,242],RT:[12,18],LT:[12,18],RH:[157,151],LH:[151,151]},
- hi:{RH:[172,34]},
- s0:sit,s1:{...sit,n:[131,137],c:[2,0]},
- l0:{...lie,RH:[126,243],LH:[126,243]},l1:{...lie,c:[0,-5],RH:[126,234],LH:[126,234]},
- b0:{...lie,RH:[148,238],LH:[148,238]},b1:{...lie,c:[0,-5],RH:[148,230],LH:[148,230]},wl:wall};
-for(let i=0;i<8;i++){const a=i*Math.PI/4;po['c'+i]={v:'s',RH:[150+66*Math.sin(a),101+66*Math.cos(a)],LH:[147+64*Math.sin(a),101+64*Math.cos(a)],er:[-.2,.4]}}
-const K={};for(const k in po)K[k]=mk(po[k]);
-
-/* ---------- décors et scènes ---------- */
-const stool='<path d="M100 226h54v8h-6l4 34h-8l-4-34h-26l-4 34h-8l4-34h-6z" fill="#ffffff" opacity=".55"/>',mat='<rect x="36" y="263" width="228" height="6" rx="3" fill="#fff" opacity=".55"/>',mur=mat+'<rect x="238" y="112" width="7" height="156" fill="#fff" opacity=".55"/>',sol='<ellipse cx="150" cy="267" rx="62" ry="5" fill="#000" opacity=".22"/>';
-function lungs(b,dir){const w=57+8*b,q=47+9*b,y=166+24*b,L=x=>R(150-x),T=x=>R(150+x);
- return `<ellipse cx="150" cy="27" rx="21" ry="22" fill="${C.dark}"/><ellipse cx="150" cy="33" rx="17" ry="19" fill="${C.skin}"/><path d="M138,44V72Q134,82 104,88Q78,94 78,114L94,130Q${L(w+2)},165 ${L(w)},188Q${L(q)},214 ${L(q)},232L98,272H202L${T(q)},232Q${T(q)},214 ${T(w)},188Q${T(w+2)},165 206,130L222,114Q222,94 196,88Q166,82 162,72V44Z" fill="#eef8f6"/><path d="M138,44V74Q150,84 162,74V44Z" fill="${C.skin}"/><path d="M141 34q3 3 6 0M153 34q3 3 6 0" fill="none" stroke="${C.dark}" stroke-width="2" stroke-linecap="round"/>
- <g fill="#f2a097" opacity="${R(.45+.55*b)}"><path d="M143,98C122,92 104,124 ${L(w-9)},${R(y+2)}Q124,${R(y-20)} 143,${R(y-8)}Z"/><path d="M157,98C178,92 196,124 ${T(w-9)},${R(y+2)}Q176,${R(y-20)} 157,${R(y-8)}Z"/></g>
- <path d="M${L(w-5)},206C${L(w-10)},${R(y-10)} 134,${R(y-14)} 150,${R(y+2)}C166,${R(y-14)} ${T(w-10)},${R(y-10)} ${T(w-5)},206" fill="none" stroke="${C.red}" stroke-width="7" stroke-linecap="round"/>
- <g font-family="Lexend,sans-serif" font-size="16" font-weight="500" text-anchor="middle" fill="${C.dark}"><text x="150" y="136">poumons</text><text x="150" y="262" fill="#b92a17">diaphragme</text></g>`
- +(dir?arrow(dir>0?[[150,208],[150,220],[150,238]]:[[150,238],[150,222],[150,206]],4,C.red)+arrow(dir>0?[[150-w-6,178],[150-w-14,178],[150-w-28,178]]:[[150-w-28,178],[150-w-14,178],[150-w-6,178]])+arrow(dir>0?[[150+w+6,178],[150+w+14,178],[150+w+28,178]]:[[150+w+28,178],[150+w+14,178],[150+w+6,178]]):'')}
-const bez=(a,b,c,d,t)=>{const u=1-t;return [0,1].map(i=>u*u*u*a[i]+3*u*u*t*b[i]+3*u*t*t*c[i]+t*t*t*d[i])};
-const back=t=>t<.5?bez([128,230],[96,232],[102,196],[105,168],t*2):bez([105,168],[108,140],[98,88],[134,88],t*2-1),front=t=>t<.5?bez([134,88],[168,90],[158,128],[155,156],t*2):bez([155,156],[152,186],[160,230],[128,230],t*2-1);
-const run=(f,a=0,b=1)=>Array.from({length:21},(_,i)=>f(a+(b-a)*i/20));
-const orbit=(i,p)=>{const f=i?front:back,q=f(p);return `<g opacity=".4">${ln([...run(back),...run(front)],3,C.sun)}</g>`+ln(run(f,0,Math.max(.02,p)),5,C.sun)+`<circle cx="${R(q[0])}" cy="${R(q[1])}" r="9" fill="${C.sun}"/>`};
-const waves=(i,p)=>i?[0,1,2].map(k=>{const r=20+k*13+((p*6)%1)*13;return `<path d="M${R(70-r*.7)},${R(236-r*.72)}A${R(r)},${R(r)} 0 0 1 ${R(70+r*.7)},${R(236-r*.72)}" fill="none" stroke="${C.sun}" stroke-width="3.5" stroke-linecap="round" opacity="${R(1-r/66)}"/>`}).join(''):'';
-const spots=[[106,238],[126,240],[158,238],[182,238],[205,238]],scan=i=>spots.map((q,k)=>`<circle cx="${q[0]}" cy="${q[1]}" r="${k===i?10:4}" fill="${C.sun}" opacity="${k===i?1:.6}"/>`).join('');
-const nose=(i,p)=>i%2?'':arrow([[176,122],[166,121],[154,119]],3.5);
-
-const bow=(i,p)=>{if(i%2)return '';const m=i?1:-1,x=v=>R(150+m*v),q=Math.min(1,p*1.2);return `<g fill="none" stroke="#fff" stroke-linecap="round" opacity="${R(q)}"><path d="M${x(66)},58Q${x(112)},120 ${x(66)},182" stroke-width="4"/><path d="M${x(66)},58L${x(66-80*q)},143L${x(66)},182" stroke-width="1.8" stroke-dasharray="5 5"/></g>`};
-const tour=arrow(Array.from({length:21},(_,i)=>{const a=(20+i*7)*Math.PI/180;return [150+72*Math.cos(a),150+26*Math.sin(a)]}));
-const press=[arrow([[126,222],[126,206],[126,186]]),arrow([[126,186],[126,206],[126,222]])];
-/* ---------- séances ---------- l libellé, s secondes, to poses, b niveau de souffle, say consigne */
-const I='Inspire',E='Expire',f=(l,s,to,b,say,x)=>({l,s,to,b,say,...x});
-const calm=[f(I,2.5,['b1'],.72,'Par le nez, tranquillement.'),f('Encore un peu',1,['b1'],1,"Une petite gorgée d'air par-dessus, par le nez."),f(E,6.5,['b0'],0,"Par la bouche, très long, jusqu'au bout.")];
-const sig={cycle:calm,scene:(b,i)=>lungs(b,i===2?-1:1),show:[1,2],curve:1};
-const boost=[];for(let k=1;k<=20;k++)boost.push(f(I,1.5,['s1'],1,`Ample, par le nez. Respiration ${k} sur 20.`),f(E,1,['s0'],.15,`Relâche par la bouche. Respiration ${k} sur 20.`));
-boost.push(f('Poumons vides',15,['s0'],0,"Ne force pas : reprends de l'air dès que l'envie devient forte."),f(I,4,['s1'],1,'Grande inspiration de récupération.'),f(E,6,['s0'],0,'Lentement, relâche les épaules.'));
-const S={
-reveil:{n:'Réveil du corps',m:'jour',d:'Mobilité et qi gong, debout, sans matériel. On décolle les articulations, on tonifie jambes et dos, puis on ramène le calme au centre. Les flèches jaunes montrent le trajet.',steps:[
- {id:'shake',n:'Secouer',dur:45,dose:'45 secondes',cycle:[f('Souffle libre',45,['sa'],.4,'Genoux souples, laisse le rebond remonter jusqu\'aux épaules et aux mains.')],loop:{s:.28,p:['sa','sb']},free:[['Bras lourds','Pieds sous les hanches, épaules et mains molles.','sa'],['Petit rebond','Plie et déplie à peine les genoux, sans décoller les pieds.','sb']],cue:'Mâchoire desserrée. Tout ce qui peut trembler tremble.',no:'Verrouiller les genoux ou remonter les épaules.'},
- {id:'wave',n:"Dérouler la colonne",dur:50,dose:'5 fois, 10 secondes chacune',cycle:[f(E,5,['half','fold'],0,'Menton vers la poitrine, enroule vertèbre par vertèbre.'),f(I,5,['half','st'],1,'Pousse dans les pieds et redresse-toi, la tête arrive en dernier.')],tr:['head'],cue:'Genoux toujours un peu pliés, bras et tête qui pendent.',no:'Rebondir en bas ou chercher à toucher le sol à tout prix.'},
- {id:'sky',n:'Soutenir le ciel',dur:60,dose:'6 fois, 10 secondes chacune',cycle:[f(I,5,['chest','sky'],1,'Les mains montent devant toi, tournent, puis poussent vers le ciel.'),f(E,5,['tee','belly'],0,"Les bras s'ouvrent et redescendent par les côtés jusqu'au bas du ventre.")],tr:['RH','LH'],cue:"Grandis-toi des talons au sommet du crâne : c'est tout l'avant du corps qui s'étire.",no:'Hausser les épaules, creuser le bas du dos.'},
- {id:'bow',n:"Tirer à l'arc",dur:60,dose:'3 fois de chaque côté',per:2,cycle:[f(I,5,['bl'],1,"Une main pointe au loin, l'autre tire la corde vers l'épaule. Regarde au-delà de la main tendue."),f(E,5,['x'],0,'Relâche la corde et recroise les mains devant la poitrine.'),f(I,5,['br'],1,"De l'autre côté. Les jambes travaillent, le buste reste droit."),f(E,5,['x'],0,'Relâche et reviens au centre.')],over:bow,show:[0,1],cue:"Posture du cavalier : pieds larges, genoux dans l'axe des orteils. C'est là que ça tonifie.",no:"Descendre trop bas, laisser les genoux rentrer vers l'intérieur."},
- {id:'twist',n:'Tourner et fouetter',dur:45,dose:'45 secondes, une rotation toutes les 1,5 seconde',cycle:[f('Souffle libre',45,['tl'],.4,"Le bassin tourne, les bras suivent comme deux cordes et tapotent le ventre et le bas du dos.")],loop:{s:.75,p:['tl','tc','tr','tc']},free:[['Bras lâchés','Tourne le bassin : les bras s\'envolent tout seuls.','tc'],['Tape doucement','Une main sur le ventre, le dos de l\'autre sur les reins. Puis de l\'autre côté.','tl']],arr:['',tour],cue:"Le talon opposé peut se soulever pour libérer le genou.",no:"Lancer les bras avec les épaules, forcer la rotation."},
- {id:'fist',n:'Serrer les poings',dur:48,dose:'3 fois de chaque bras',per:2,cycle:[f(E,4,['pr'],0,'Le poing avance lentement, comme dans du miel. Regard ferme.'),f(I,4,['w'],1,'Ouvre la main, saisis, ramène le poing à la hanche.'),f(E,4,['pl'],0,"L'autre bras. Pousse depuis les jambes."),f(I,4,['w'],1,'Ouvre, saisis, ramène à la hanche.')],tr:['RH'],show:[0,1],cue:"Serre progressivement, maximum en fin de geste. Ici on cherche la tension lente, pas la vitesse d'un direct.",no:'Bloquer le souffle, monter les épaules.'},
- {id:'heel',n:'Laisser tomber les talons',dur:42,dose:'7 fois, 6 secondes chacune',cycle:[f(I,3,['up'],1,'Monte sur la pointe des pieds, le sommet du crâne vers le haut.'),f('Garde',1,['up'],1,'Reste grand, mollets et fessiers engagés.'),f(E,2,['st'],0,'Laisse retomber les talons, léger choc dans tout le corps.',{drop:1})],tr:['h'],show:[0,2],cue:"La petite vibration remonte des talons jusqu'à la nuque.",no:'Frapper le sol. En cas de douleur au pied ou au dos, repose les talons doucement.'},
- {id:'gather',n:"Ramener l'énergie au centre",dur:48,dose:'4 fois, 12 secondes chacune',cycle:[f(I,6,['tee','hi'],1,'Les bras montent par les côtés, comme pour ramasser une grande brassée d\'air.'),f(E,6,['chest','belly'],0,"Les paumes redescendent devant toi, du visage jusqu'au bas du ventre.")],tr:['RH','LH'],cue:"À la dernière, pose les deux mains sous le nombril et sens la chaleur.",no:'Aller vite : ce mouvement referme la séance.'}]},
-souffle:{n:'Souffle du matin',m:'jour',d:"Une mise en route par les jambes et les bras, puis le travail du diaphragme et de l'attention. Le souffle énergisant est décoché au départ : garde-le pour la semaine 3.",steps:[
- {id:'calf',n:'Pomper avec les mollets',dur:60,dose:'30 montées, 1 minute',cycle:[f('Monte',1,['up'],.7,'Sur la pointe des pieds, souffle par le nez.'),f('Descends',1,['st'],.2,'Repose les talons sans les claquer.')],tr:['h'],cue:"Le mollet se serre à chaque montée : c'est lui qui renvoie les liquides vers le haut.",no:"Se pencher en avant. Tiens un dossier de chaise si besoin."},
- {id:'arms',n:'Grands cercles de bras',dur:40,dose:'20 cercles, 40 secondes',cycle:[f('Souffle libre',40,['c0'],.4,"Devant, en haut, derrière, en bas. Laisse la cage thoracique s'ouvrir.")],loop:{s:.25,p:['c0','c1','c2','c3','c4','c5','c6','c7'],lin:1},free:[["Monte par l'avant",'Bras longs, épaules basses.','c4','c0','c1','c2','c3'],["Redescends par l'arrière","La poitrine s'ouvre, le bassin ne bouge pas.",'c7','c4','c5','c6']],tr:['RH'],cue:'Garde les côtes basses rentrées, le cercle vient des épaules.',no:'Cambrer le dos pour aller plus loin.'},
- {id:'hop',n:'Petits rebonds',dur:20,dose:'20 secondes',cycle:[f('Souffle libre',20,['sa'],.4,'Rebonds souples, talons légers, mains qui pendent.')],loop:{s:.2,p:['sa','sb']},free:[['En haut','Allège les talons, sans sauter.','sa'],['En bas','Genoux qui amortissent.','sb']],cue:'Silencieux : si on entend tes pieds, adoucis.',no:'Raidir la nuque.'},
- {id:'dia',n:'Diaphragme à 360°',dur:80,dose:'8 respirations, 4 s puis 6 s',cycle:[f(I,4,['s1'],1,'Par le nez. Écarte les côtes sur les côtés et dans le dos, mains posées dessus.'),f(E,6,['s0'],0,'Lentement. Les côtes se referment, le ventre rentre doucement.')],scene:(b,i)=>lungs(b,i?-1:1),show:[0,1],curve:1,cue:'À l\'inspiration le diaphragme descend et s\'aplatit, à l\'expiration il remonte en dôme.',no:'Gonfler seulement le haut de la poitrine.'},
- {id:'boost',n:'Souffle énergisant',dur:150,off:1,dose:'2 tours de 20 respirations, 2 min 30',cycle:boost,prop:stool,over:nose,curve:[[1.5,1],[1,.15],[1.5,1],[1,.15],[1.5,1],[1,.15],[1.5,1],[1,.15],[1,0],[7,0],[3,1],[4,0]],steps:["20 inspirations amples par le nez, expirations relâchées par la bouche","Poumons vides, 15 secondes au plus","Grande inspiration, longue expiration, puis second tour"],pics:[['s1',I,'Assis, dos droit, inspiration ample.'],['s0','Poumons vides','Relâche les épaules, 15 secondes au plus.',1]],warn:"Toujours assis ou allongé. Jamais debout, dans l'eau, sous la douche ou au volant : la tête peut tourner, voire un malaise survenir. À éviter en cas de problème cardiaque, glaucome, épilepsie, grossesse, crises de panique ou antécédents de malaise. Pas le soir.",cue:'Des picotements dans les mains sont fréquents. Si la tête tourne, arrête et respire normalement.',no:'Prolonger l\'apnée pour battre un record.'},
- {id:'orbit',n:"Circulation d'énergie",dur:120,dose:'12 respirations, 5 s puis 5 s',cycle:[f(I,5,['s1'],1,'Ton attention monte du bassin au sommet du crâne, le long du dos.'),f(E,5,['s0'],0,"Elle redescend par l'avant : visage, gorge, poitrine, ventre.")],prop:stool,over:orbit,show:[0,1],cue:'Suis le point jaune avec ton attention, pas avec tes yeux. Langue posée derrière les dents du haut.',no:'Chercher une sensation. Si rien ne vient, suis simplement le trajet.'}]},
-soir:{n:'Relâchement du soir',m:'nuit',d:"Allongé, lumière basse. Le soupir cyclique est le cœur de la séance : si tu ne gardes qu'une étape, garde celle-là.",steps:[
- {id:'soft',n:'Détendre le diaphragme',dur:120,dose:'12 respirations, 2 minutes',cycle:[f(I,4,['l1'],1,'Le ventre repousse doucement tes doigts.'),f(E,6,['l0'],0,"Tes doigts s'enfoncent un peu sous les côtes, sans douleur.")],prop:mat,dy:-62,vb:'26 92 248 130',show:[0,1],arr:press,cue:'Genoux pliés pour relâcher le ventre. Doigts juste sous le bord des côtes.',no:'Appuyer fort, ou le faire le ventre plein.'},
- {id:'sigh',n:'Soupir cyclique',dur:300,dose:'30 soupirs, 5 minutes',...sig,cue:"Deux inspirations par le nez, la seconde toute petite, puis une expiration bien plus longue.",no:'Vider de force. Laisse l\'air partir comme un soupir.'},
- {id:'hum',n:'Bourdonnement',dur:120,dose:'10 respirations, 2 minutes',cycle:[f(I,4,['b1'],1,'Par le nez, ventre souple.'),f('Mmm…',8,['b0'],0,'Bouche fermée, son grave et doux. Sens la vibration dans le visage et la poitrine.')],prop:mat,dy:-62,vb:'26 92 248 130',over:waves,show:[0,1],cue:'Mâchoire desserrée, dents écartées, lèvres jointes.',no:'Chercher le volume. Un son à peine audible suffit.'},
- {id:'wall',n:'Jambes au mur',dur:180,dose:'3 minutes, souffle libre',cycle:['la mâchoire','la gorge','le plexus','le ventre','le bassin'].map((z,i)=>f('Relâche '+z,36,['wl'],.35,['Dents écartées, langue molle.','Avale une fois, puis laisse tout descendre.','Juste sous le sternum : laisse fondre.',"Il se soulève tout seul, tu n'as rien à faire.",'Lourd dans le sol. Les jambes ne pèsent plus rien.'][i])),prop:mur,dy:-32,vb:'26 66 248 186',over:scan,pics:[['wl','Installe-toi','Fesses près du mur, jambes posées, bras le long du corps.',0],['wl','Descends','Du visage au bassin, une zone toutes les 36 secondes.',4]],cue:"Fourmis dans les pieds : plie les genoux, plantes contre le mur.",no:'Se relever d\'un coup. Roule sur le côté et attends quelques secondes.'}]},
-calme:{n:'Sang-froid',m:'nuit',d:"Cinq soupirs avant un appel, un rendez-vous ou une décision. Assis ou debout, ça ne se voit presque pas.",steps:[
- {id:'sos',n:'Cinq soupirs',dur:50,dose:'5 soupirs, 50 secondes',...sig,cue:"Pose les pieds à plat et baisse les épaules à chaque expiration.",no:'Accélérer. La longue expiration fait le travail.'}]}};
-
-/* ---------- état ---------- */
-const LEAD=6;let off={};try{off=JSON.parse(localStorage.getItem('souffle-off'))||{}}catch{}
-for(const k in S)for(const s of S[k].steps){s.len=s.cycle.reduce((a,c)=>a+c.s,0);if(!(s.id in off))off[s.id]=!!s.off}
-const save=()=>{try{localStorage.setItem('souffle-off',JSON.stringify(off))}catch{}};
-let cur='reveil',ix=0,t=-LEAD,on=false,done=false,snd=true,demo=0,last=0,cue='',actx,lock;
-const act=(k=cur)=>S[k].steps.filter(s=>!off[s.id]),total=k=>act(k).reduce((a,s)=>a+s.dur+LEAD,0);
-const mins=s=>Math.max(1,Math.round(s/60))+' min',clock=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
-
-/* ---------- animation ---------- */
-function at(s,tt){let r=((tt%s.len)+s.len)%s.len,i=0;while(r>=s.cycle[i].s&&i<s.cycle.length-1)r-=s.cycle[i++].s;return {i,r,p:Math.min(1,r/s.cycle[i].s)}}
-const prevOf=(s,i)=>s.cycle[(i-1+s.cycle.length)%s.cycle.length];
-function pose(s,i,p){const c=s.cycle[i],q=c.drop?Math.min(1,p*6)**2:p*p*(3-2*p),k=[prevOf(s,i).to.at(-1),...c.to];return spl(k,q)}
-function loopPose(L,tt){const n=L.p.length,x=tt/L.s,j=Math.floor(x)%n,q=x%1;return mix(K[L.p[j]],K[L.p[(j+1)%n]],L.lin?q:q*q*(3-2*q))}
-function level(s,i,p,tt){const c=s.cycle[i];if(/libre|Relâche/.test(c.l))return .4+.12*Math.sin(tt*.63);const a=prevOf(s,i).b,q=c.drop?Math.min(1,p*3):p*p*(3-2*p);return a+(c.b-a)*q}
-function paint(s,tt){const a=at(s,tt),p=still?1:a.p,b=still?s.cycle[a.i].b:level(s,a.i,p,tt),r=74+44*b;
- $('stage').innerHTML=`<circle cx="150" cy="150" r="119" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2"/><circle cx="150" cy="150" r="${R(r)}" fill="var(--disc)"/>`+`<g transform="translate(0 ${s.dy||0})">`+(s.scene?s.scene(b,a.i):(s.prop||sol)+draw(s.loop&&!still?loopPose(s.loop,tt):pose(s,a.i,p))+(s.over?s.over(a.i,p):''))+'</g>';return a}
-
-/* ---------- son ---------- */
-function tone(fr,to,d,v=.13,w=0){if(!snd||!actx)return;const o=actx.createOscillator(),g=actx.createGain(),n=actx.currentTime+w;o.type='sine';o.frequency.setValueAtTime(fr,n);o.frequency.exponentialRampToValueAtTime(to,n+d);g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(v,n+Math.min(.08,d/3));g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g).connect(actx.destination);o.start(n);o.stop(n+d+.05)}
-function beep(c){const d=Math.min(1.1,c.s*.6);if(/Inspire|Monte|Encore/.test(c.l))tone(294,440,d);else if(/Expire|Mmm|Descends/.test(c.l))tone(392,247,d);else tone(330,330,.35)}
-const bell=()=>[523,659,784].forEach((x,i)=>tone(x,x,1,.1,i*.16));
-
-/* ---------- interface ---------- */
-const set=(i,v)=>{const e=$(i);if(e.textContent!==v)e.textContent=v};
-function tabs(){$('tabs').innerHTML=Object.keys(S).map(k=>`<button id="tab-${k}" data-k="${k}" aria-pressed="${k===cur}">${k==='soir'?'Relâchement':S[k].n}<small>${mins(total(k))}</small></button>`).join('')}
-function seg(){$('seg').innerHTML=act().map((s,i)=>`<button data-i="${i}" aria-label="${i+1}. ${s.n}" title="${s.n}"><i><b></b></i></button>`).join('')}
-function show(){const A=act(),s=A[ix];
- if(!s){set('sname','Aucune étape cochée');set('rep','Coche au moins une étape plus bas.');set('lab','');set('sec','');set('say','');set('pos','');set('rem','');$('stage').innerHTML='';return}
- set('sname',done?'Séance terminée':s.n);const lead=t<0,a=paint(s,on&&!lead?t:demo),c=s.cycle[a.i],per=s.per||1;
- if(done){set('rep',S[cur].n);set('lab','Bien joué');set('sec','');set('say','Reste une respiration ou deux sans rien faire, puis reprends ta journée ou ta nuit.')}
- else{const n=Math.round(s.dur/s.len*per);
-  set('rep',(on||t>0)&&!lead&&n>1?`${s.id==='boost'?'Tour':'Répétition'} ${Math.min(n,Math.floor(t/s.len*per)+1)} sur ${n}`:s.dose);
-  if(on&&lead){set('lab','Prépare-toi');set('sec',String(Math.ceil(-t)));set('say',s.warn?"Assieds-toi ou allonge-toi avant de commencer.":s.cycle[0].say)}
-  else{set('lab',c.l);const left=c.s-a.r;set('sec',c.s>=2.5&&c.s<=15?String(Math.max(1,Math.ceil(left))):'');set('say',c.say)}}
- set('go',on?'Pause':done?'Recommencer':t>-LEAD?'Reprendre':'Démarrer');
- let rem=0;A.forEach((q,i)=>{if(i>ix)rem+=q.dur+LEAD});rem+=s.dur-t;if(done)rem=0;
- set('pos',`Étape ${ix+1} sur ${A.length}`);set('rem',`Reste ${clock(rem)}`);
- $('seg').querySelectorAll('b').forEach((b,i)=>b.style.width=(done||i<ix?100:i>ix?0:Math.max(0,t/s.dur*100))+'%')}
-function frame(now){const d=Math.min(.25,(now-last)/1000||0);last=now;if(!still)demo+=d;const A=act(),s=A[ix];
- if(on&&s){const was=t;t+=d;if(t>=0){const a=at(s,t),k=ix+':'+Math.floor(Math.max(0,t)/s.len)+':'+a.i;if(k!==cue&&t<s.dur){cue=k;if(was<0)bell();else beep(s.cycle[a.i])}}
-  if(t>=s.dur){if(ix<A.length-1){ix++;t=-LEAD;demo=0;bell()}else{on=false;done=true;bell();free()}}}
- show();requestAnimationFrame(frame)}
-async function keep(){try{lock=await navigator.wakeLock?.request('screen')}catch{}}
-const free=()=>{try{lock?.release()}catch{}lock=null};
-function go(i,run=on){ix=Math.max(0,Math.min(act().length-1,i));t=-LEAD;demo=0;done=false;cue='';on=run&&act().length>0}
-function start(){try{actx??=new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch{}if(done)go(0,true);else on=!on&&act().length>0;on?keep():free()}
-function pick(k,only){cur=k;if(only){for(const s of S[k].steps)off[s.id]=!only.includes(s.id);save()}$('top').dataset.m=S[k].m;$('moves').dataset.m=S[k].m;go(0,false);free();tabs();seg();cards()}
-
-/* ---------- schémas ---------- */
-const box=(inner,al,s={})=>`<svg viewBox="${s.vb||'26 4 248 272'}" role="img" aria-label="${al}"><circle cx="150" cy="150" r="104" fill="var(--disc)"/><g transform="translate(0 ${s.dy||0})">${inner}</g></svg>`;
-const fig=(svg,h,x)=>`<figure>${svg}<figcaption><b>${h}</b>${x}</figcaption></figure>`;
-function trail(keys,js){const o=[];for(const j of js){const N=keys.length>2?28:8,pts=Array.from({length:N+1},(_,q)=>{const o=spl(keys,q/N);return j==='head'?add(add(o.n,o.hd),[o.hd[0],o.hd[1]-6],.75):o[j]});
-  let L=0;for(let i=1;i<pts.length;i++)L+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);
-  if(j==='h'){const u=pts.at(-1)[1]<pts[0][1];for(const x of [96,204])o.push(arrow(u?[[x,196],[x,176],[x,150]]:[[x,150],[x,176],[x,196]],4.5))}else if(L>7)o.push(arrow(pts))}return o.join('')}
-function curve(s){const seq=Array.isArray(s.curve)?s.curve:[...s.cycle,...s.cycle].map(c=>[c.s,c.b]),T=seq.reduce((a,c)=>a+c[0],0),W=600,H=120;let x=8,b=Array.isArray(s.curve)?.15:prevOf(s,0).b,d='',marks='',n=0;const y=v=>H-16-v*(H-44);d=`M${x},${R(y(b))}`;
- seq.forEach((c,i)=>{const w=c[0]/T*(W-16);for(let q=1;q<=12;q++){const u=q/12,e=u*u*(3-2*u);d+=`L${R(x+w*u)},${R(y(b+(c[1]-b)*e))}`}
-  const num=Array.isArray(s.curve)?{3:1,9:2,10:3}[i]:i<s.cycle.length?i+1:0;if(num){const mx=x+w/2,my=y((b+c[1])/2);marks+=`<circle cx="${R(mx)}" cy="${R(my)}" r="15" fill="${C.sun}"/><text x="${R(mx)}" y="${R(my+6.5)}" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="700" font-size="18" fill="${C.dark}">${num}</text>`}
-  x+=w;b=c[1]});
- const txt=s.steps||s.cycle.map(c=>`${c.l}, ${String(c.s).replace('.',',')} s`);
- return `<figure style="grid-column:1/-1"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Courbe du volume d'air pendant l'exercice"><path d="${d}" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>${marks}</svg><figcaption><b>Le rythme</b>${txt.map((x,i)=>`${i+1}. ${x}`).join('<br>')}</figcaption></figure>`}
-function panels(s){let h='';
- if(s.free)h=s.free.map(([a,b,k,...from],ii)=>fig(box(sol+draw(K[k])+(from.length?trail([...from,k],s.tr||[]):s.id==='shake'||s.id==='hop'?[88,212].map(x=>arrow(k==='sa'?[[x,206],[x,190],[x,168]]:[[x,168],[x,190],[x,206]],4)).join(''):'')+(s.arr?.[ii]||''),s.n+' : '+a,s),a,b)).join('');
- else if(s.pics)h=s.pics.map(([k,a,b,z])=>fig(box((s.prop||sol)+draw(K[k])+(s.over?s.over(z||0,.6):''),s.n+' : '+a,s),a,b)).join('');
- else h=(s.show||s.cycle.map((_,i)=>i)).slice(0,2).map((i,ii)=>{const c=s.cycle[i];return fig(box(s.scene?s.scene(c.b,i):(s.prop||sol)+draw(K[c.to.at(-1)])+(s.over?s.over(i,.97):'')+(s.tr?trail([prevOf(s,i).to.at(-1),...c.to],s.tr):'')+(s.arr?.[ii]||''),s.n+' : '+c.l,s),c.l,c.say)}).join('');
- return h+(s.curve?curve(s):'')}
-function cards(){const q=S[cur];set('mt',q.n+' en schémas');set('md',q.d);
- $('list').innerHTML=q.steps.map(s=>`<article class="mv${off[s.id]?' off':''}" id="mv-${s.id}"><div class="pans">${panels(s)}</div><div><h3>${s.n}</h3><p class="dose">${s.dose}</p>${s.warn?`<p class="warn">${s.warn}</p>`:''}<dl><div><dt>Repère</dt><dd>${s.cue}</dd></div><div><dt>À éviter</dt><dd>${s.no}</dd></div></dl><div class="act"><button data-v="${s.id}">Voir en mouvement</button>${q.steps.length>1?`<label><input type="checkbox" id="on-${s.id}" data-o="${s.id}" ${off[s.id]?'':'checked'}>Dans ma séance</label>`:''}</div></div></article>`).join('')}
-
-/* ---------- événements ---------- */
-$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){pick(b.dataset.k);$('tab-'+cur).focus()}};
-$('go').onclick=start;$('prev').onclick=()=>go(ix-1);$('next').onclick=()=>go(ix+1);
-$('snd').onclick=e=>{snd=!snd;e.target.textContent=snd?'Son activé':'Son coupé';e.target.setAttribute('aria-pressed',snd)};
-$('seg').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
-const toTop=()=>$('top').scrollIntoView({behavior:still?'auto':'smooth'});
-$('list').onclick=e=>{const v=e.target.dataset.v;if(!v)return;if(off[v]){off[v]=false;tabs();seg();cards()}go(act().findIndex(s=>s.id===v),false);toTop()};
-$('list').onchange=e=>{const v=e.target.dataset.o;if(!v)return;off[v]=!e.target.checked;save();$('mv-'+v).classList.toggle('off',off[v]);go(0,false);tabs();seg()};
-document.querySelector('#plan ul').onclick=e=>{const p=e.target.dataset.p;if(!p)return;const [k,o]=p.split(':');pick(k,o?o.split(','):S[k].steps.filter(s=>!s.off).map(s=>s.id));toTop()};
-addEventListener('keydown',e=>{if(e.target.closest('button,input,a'))return;if(e.code==='Space'){e.preventDefault();start()}else if(e.key==='ArrowRight')go(ix+1);else if(e.key==='ArrowLeft')go(ix-1)});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&on)keep()});
-const boot=d=>{pick(S[d?.cur]?d.cur:'reveil');if(d?.t>-LEAD){ix=Math.min(d.ix,act().length-1);t=d.t}requestAnimationFrame(frame)};
-window.claude?.hot?.snapshot?.(()=>({cur,ix,t}));
-window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
-}
-</script>
-<script>
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-if(/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone)document.getElementById('inst').hidden=false;
-</script></body></html>
+<section id="jeu" hidden data-m="prep" aria-label="Séance en cours">
+<div id="jh"><button id="jx" aria-label="Quitter la séance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><p><span id="jex" aria-live="polite"></span><small id="jnom"></small></p><button id="json" aria-pressed="true">Son activé</button><div id="jseg"></div></div>
+<div id="jscene" class="scene"><i class="lune"></i><canvas class="lab" id="jlab"></canvas></div>
+<div id="jbas"><div id="jmot"></div><p id="jtxt"></p><div id="jrep" aria-hidden="true"></div></div>
+<canvas id="jvague" role="img" aria-label="Vague de respiration : la bille monte à l’inspiration et descend à l’expiration"></canvas>
+<div id="jprep"><i></i><button id="jpret">Je suis prêt</button></div>
+<div id="jctl"><button id="jprec" aria-label="Exercice précédent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6l-8 6 8 6zM6.5 6v12"/></svg></button><button id="jpp" aria-label="Mettre en pause"></button><button id="jsuiv" aria-label="Exercice suivant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l8 6-8 6zM17.5 6v12"/></svg></button></div>
+</section>
+<p id="att" role="status">Chargement du personnage…</p>
+<script type="module" src="app.js"></script>
+</body></html>
